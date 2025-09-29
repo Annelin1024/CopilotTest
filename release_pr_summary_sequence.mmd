@@ -1,0 +1,19 @@
+```mermaid
+sequenceDiagram
+    participant User
+    participant Git
+    participant AzureAPI
+    participant Markdown
+
+    User->>Git: 取得最新 release PR
+    Git-->>User: 回傳 PR 資訊
+
+    User->>AzureAPI: 查詢 PR 連結的 Work Items
+    AzureAPI-->>User: 回傳 Work Item 詳細內容
+
+    User->>Git: 取得 PR 合併 commit 前後的程式異動
+    Git-->>User: 回傳異動檔案及內容
+
+    User->>Markdown: 整理所有資訊生成 release summary 文件
+    Markdown-->>User: 完成 Markdown 文件
+```
